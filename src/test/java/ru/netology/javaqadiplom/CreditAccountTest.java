@@ -6,6 +6,17 @@ import org.junit.jupiter.api.Test;
 
 public class CreditAccountTest {
 
+    // Вспомогательный метод для подготовки отрицательного баланса
+    private CreditAccount accountWithBalance(
+            int balance, int creditLimit, int rate) {
+
+        CreditAccount account =
+                new CreditAccount(0, creditLimit, rate);
+
+        account.balance = balance;
+        return account;
+    }
+
     // Проверка конструктора
 
     @Test
@@ -60,7 +71,7 @@ public class CreditAccountTest {
 
     @Test
     public void shouldSubtractPaymentFromNegativeBalance() {
-        CreditAccount account = new CreditAccount(-100, 500, 15);
+        CreditAccount account = accountWithBalance(-100, 500, 15);
 
         Assertions.assertTrue(account.pay(100));
         Assertions.assertEquals(-200, account.getBalance());
@@ -110,7 +121,7 @@ public class CreditAccountTest {
 
     @Test
     public void shouldAddAmountToNegativeBalance() {
-        CreditAccount account = new CreditAccount(-200, 5000, 15);
+        CreditAccount account = accountWithBalance(-200, 5000, 15);
 
         Assertions.assertTrue(account.add(100));
         Assertions.assertEquals(-100, account.getBalance());
@@ -143,14 +154,14 @@ public class CreditAccountTest {
 
     @Test
     public void shouldCalculateInterestForNegativeBalance() {
-        CreditAccount account = new CreditAccount(-50, 5000, 15);
+        CreditAccount account = accountWithBalance(-50, 5000, 15);
 
         Assertions.assertEquals(-7, account.yearChange());
     }
 
     @Test
     public void shouldCalculateInterestForNegativeBalanceMultipleOfHundred() {
-        CreditAccount account = new CreditAccount(-200, 5000, 15);
+        CreditAccount account = accountWithBalance(-200, 5000, 15);
 
         Assertions.assertEquals(-30, account.yearChange());
     }
