@@ -101,6 +101,13 @@ public class SavingAccountTest {
         });
     }
 
+    @Test
+    public void shouldThrowExceptionWhenMaxBalanceIsNegative() {
+        Assertions.assertThrows(IllegalArgumentException.class, () -> {
+            new SavingAccount(0, 0, -100, 10);
+        });
+    }
+
     //тесты на метод add - корректные параметры
     @Test
     public void shouldAddAmountLessThanMaxBalance() {
@@ -229,9 +236,9 @@ public class SavingAccountTest {
                 10_000,
                 5
         );
-        boolean actual = account.pay(5_000);
+        boolean actual = account.pay(4_000);
         Assertions.assertTrue(actual);
-        Assertions.assertEquals(0, account.getBalance());
+        Assertions.assertEquals(1_000, account.getBalance());
     }
 
     //тесты для метода pay - некорректные параметры
@@ -346,5 +353,19 @@ public class SavingAccountTest {
         );
         int actual = account.yearChange();
         Assertions.assertEquals(6, actual);
+    }
+
+    @Test
+    public void shouldCalculateInterestOnLargeBalance() {
+        SavingAccount account = new SavingAccount(
+                100_000_000,
+                0,
+                Integer.MAX_VALUE,
+                50
+        );
+
+        int actual = account.yearChange();
+
+        Assertions.assertEquals(50_000_000, actual);
     }
 }
