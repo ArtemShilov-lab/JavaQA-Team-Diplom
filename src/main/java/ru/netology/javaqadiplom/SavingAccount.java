@@ -25,6 +25,11 @@ public class SavingAccount extends Account {
               "Накопительная ставка не может быть отрицательной, а у вас: " + rate
             );
         }
+        if (minBalance < 0) {
+            throw new IllegalArgumentException(
+                    "Минимальный баланс не может быть отрицательным: " + minBalance
+            );
+        }
         if (maxBalance < minBalance) {
             throw new IllegalArgumentException(
                     "Максимальный баланс не может быть меньше минимального"
