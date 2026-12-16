@@ -38,7 +38,9 @@ public class SavingAccount extends Account {
 
         if (maxBalance < minBalance) {
             throw new IllegalArgumentException(
-                    "Максимальный баланс не может быть меньше минимального"
+                    "Максимальный баланс (" + maxBalance
+                            + ") не может быть меньше минимального ("
+                            + minBalance + ")"
             );
         }
 
