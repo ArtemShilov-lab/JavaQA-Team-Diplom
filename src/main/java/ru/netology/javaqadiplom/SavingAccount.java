@@ -44,8 +44,9 @@ public class SavingAccount extends Account {
 
         if (initialBalance < minBalance) {
             throw new IllegalArgumentException(
-                    "Начальный баланс не может быть меньше минимального: "
-                            + initialBalance
+                    "Начальный баланс (" + initialBalance
+                            + ") не может быть меньше минимального баланса ("
+                            + minBalance + ")"
             );
         }
 
