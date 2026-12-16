@@ -52,7 +52,9 @@ public class SavingAccount extends Account {
 
         if (initialBalance > maxBalance) {
             throw new IllegalArgumentException(
-                    "Начальный баланс не может превышать максимальный баланс: " + maxBalance
+                    "Начальный баланс (" + initialBalance
+                            + ") не может превышать максимальный баланс ("
+                            + maxBalance + ")"
             );
         }
 
