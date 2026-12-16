@@ -123,7 +123,7 @@ public class SavingAccount extends Account {
      */
     @Override
     public int yearChange() {
-        return balance * rate / 100;
+        return (int) ((long) balance * rate / 100);
     }
 
     public int getMinBalance() {
